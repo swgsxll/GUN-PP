@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход в систему</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; display: flex; height: 100vh; justify-content: center; align-items: center; margin: 0; }
+        .login-card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); width: 350px; }
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 30px; }
+        label { display: block; margin-bottom: 8px; color: #555; font-weight: bold; }
+        input { width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
+        button { width: 100%; background: #e67e22; color: white; border: none; padding: 12px; border-radius: 6px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #d35400; }
+        .error { color: #e74c3c; text-align: center; margin-bottom: 15px; font-weight: bold; }
+        .back { text-align: center; display: block; margin-top: 15px; color: #7f8c8d; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>Авторизация</h2>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <label for="login">Логин сотрудника/клиента:</label>
+            <input type="text" id="login" name="login" required placeholder="Введите ваш логин">
+
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" name="password" required placeholder="••••••••">
+
+            <button type="submit">Войти в систему</button>
+        </form>
+        <a href="{% url 'menu_page' %}" class="back">← На главную витрину</a>
+    </div>
+
+</body>
+</html>

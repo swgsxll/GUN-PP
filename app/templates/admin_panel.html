@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Панель управления</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 1100px; margin: 0 auto; padding: 20px; background: #edf2f7; color: #2d3748; }
+        .nav-bar { background: #2d3748; color: white; padding: 15px 25px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .nav-bar a { color: #f6ad55; text-decoration: none; font-weight: bold; }
+        .container { display: flex; gap: 30px; }
+        .panel { flex: 1; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #edf2f7; }
+        .price { font-weight: bold; color: #2f855a; width: 80px; display: inline-block; }
+        .controls { display: flex; gap: 10px; }
+        input { padding: 8px; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box; }
+        .panel input { width: 100%; margin: 8px 0 15px 0; }
+        .inline-input { width: 70px; }
+        button { background: #48bb78; color: white; border: none; padding: 10px; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #38a169; }
+        .btn-inline { width: auto; padding: 6px 12px; font-size: 13px; background: #3182ce; }
+        .btn-inline:hover { background: #2b6cb0; }
+        .btn-delete { background: #e53e3e; padding: 6px 12px; font-size: 13px; }
+        .btn-delete:hover { background: #c53030; }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <div><strong>Панель СУБД PostgreSQL</strong> | Сотрудник: {{ user_login }} ({{ user_role }})</div>
+        <a href="{% url 'menu_page' %}">← Перейти на витрину сайта</a>
+    </div>
+
+    <div class="container">
+        <div class="panel" style="flex: 1.6;">
+            <h2>Управление меню столовой</h2>
+            {% for dish in dishes %}
+                <div class="item">
+                    <div><strong>{{ dish.name }}</strong> — <span class="price">{{ dish.price }} ₽</span></div>
+                    <div class="controls">
+                        <form action="{% url 'edit_dish' dish.id %}" method="POST" style="display: flex; gap: 5px;">
+                            {% csrf_token %}
+                            <input type="number" name="price" step="0.01" class="inline-input" placeholder="Новая" required>
+                            <button type="submit" class="btn-inline">Обновить</button>
+                        </form>
+                        <form action="{% url 'delete_dish' dish.id %}" method="POST" style="margin:0;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-delete">Удалить</button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="panel">
+            <h2>Добавить позицию</h2>
+            <form action="{% url 'add_dish' %}" method="POST">
+                {% csrf_token %}
+                <label>Название блюда:</label>
+                <input type="text" name="name" required placeholder="Борщ, Пюре и т.д.">
+                <label>Цена (руб):</label>
+                <input type="number" name="price" step="0.01" required placeholder="150">
+                <button type="submit" style="width: 100%;">Внести в СУБД</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
